@@ -27,7 +27,7 @@ const Login = () => {
       const msg =
         err.response?.data?.message ||
         (err.response?.status >= 500 || !err.response
-          ? "Cannot reach server — make sure the backend is running on port 5000"
+          ? "Cannot reach the server. Please try again later."
           : "Invalid email or password");
       toast.error(msg);
     } finally {

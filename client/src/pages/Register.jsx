@@ -31,7 +31,7 @@ const Register = () => {
       const msg =
         err.response?.data?.message ||
         (err.response?.status >= 500 || !err.response
-          ? "Cannot reach server — make sure the backend is running on port 5000"
+          ? "Cannot reach the server. Please try again later."
           : "Registration failed");
       toast.error(msg);
     } finally {

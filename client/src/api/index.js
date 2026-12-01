@@ -1,7 +1,15 @@
 import axios from "axios";
 
+// In production VITE_API_URL is the Render service origin, for example:
+// https://finance-tracker-api.onrender.com
+// Keep the `/api` prefix here because Express mounts all application routes there.
+const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+const baseURL = configuredApiUrl
+  ? `${configuredApiUrl}${configuredApiUrl.endsWith("/api") ? "" : "/api"}`
+  : "/api";
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
+  baseURL,
 });
 
 // Attach JWT token to every request if it exists
